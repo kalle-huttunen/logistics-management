@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  /* Example Logistics oxblood ramp. brand-800 is the brand primary (buttons, the
+   * active nav item, focus rings); 900 is its hover. The other stops form a
+   * coherent oxblood ramp for tints and borders. Oxblood is for primary
+   * actions only, never a large background band. */
+  --color-brand-50: #FBF4F5;
+  --color-brand-100: #F4E2E5;
+  --color-brand-200: #EBCBD0;
+  --color-brand-300: #D9A3AC;
+  --color-brand-400: #C27A87;
+  --color-brand-500: #A85566;
+  --color-brand-600: #93394B;
+  --color-brand-700: #852C3D;
+  --color-brand-800: #7B2332;
+  --color-brand-900: #5E1A26;
+  --color-brand-950: #3A0F17;
+
+  /* Cool concrete canvas + ink scale. ink-3 is the lightest text colour and
+   * still reaches 4.5:1 on both white and canvas. */
+  --color-canvas: #F1F2F0;
+  --color-canvas-border: #DFE1DE;
+  --color-canvas-border-strong: #C9CCC8;
+  --color-ink: #1C2024;
+  --color-ink-2: #4A5159;
+  --color-ink-3: #656D76;
+
+  /* Semantic feedback colours. Text in the base colour reaches 4.5:1 on its
+   * own -bg tint and on white. */
+  --color-success: #2E7D4F;
+  --color-success-bg: #EEF6F1;
+  --color-warning: #9A5C00;
+  --color-warning-bg: #FCF3E6;
+  --color-danger: #B42318;
+  --color-danger-bg: #FBECEA;
+  --color-info: #2563A6;
+  --color-info-bg: #E9F0F8;
+
+  /* Order-status colours (dots, route-line stops, card edges). Even, calm
+   * saturation; every one reaches 3:1 against white as a graphic. They are
+   * never used behind white text. Used by <StatusPill /> and <RouteLine />. */
+  --color-status-tilattu: #6B7A90;
+  --color-status-kuski-maaritetty: #5457C0;
+  --color-status-lastattu: #C2691C;
+  --color-status-purettu: #2F8FBF;
+  --color-status-kirjattu: #2E8A57;
+  --color-status-arkistoitu: #8A9199;
+
+  /* EU strip on the Finnish licence-plate chip (<TruckPlate />). */
+  --color-plate-eu: #003399;
+
+  /* Canonical radius tokens. Use via `rounded-[var(--radius-...)]`. */
+  --radius-card: 10px;
+  --radius-button: 7px;
+  --radius-input: 7px;
+  --radius-modal: 12px;
+  --radius-pill: 9999px;
+  --radius-plate: 3px;
+
+  /* Elevation. Ink-tinted, never brand-tinted. */
+  --shadow-card: 0 1px 2px rgb(28 32 36 / 0.04);
+  --shadow-raised: 0 8px 24px -8px rgb(28 32 36 / 0.18);
+  --shadow-knob: 0 1px 2px rgb(28 32 36 / 0.25);
+
+  /* Typography. Barlow is modelled on road and transit signage; the Semi
+   * Condensed cut is for column headers, KPI figures and plates. Both are
+   * self-hosted via @fontsource (imported in src/main.tsx) because the
+   * production CSP only allows fonts from 'self'. */
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Type scale. Nothing interactive or informational goes below label. */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.625rem;
+  --text-title-lg: 1.5rem;
+  --text-title-lg--line-height: 1.875rem;
+
+  /* Motion: the route-line fill answers a status change. */
+  --ease-route: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-sans);
+}
+
+body {
+  touch-action: manipulation;
+}
+
+/* Safe area for mobile bottom bar (notched phones) */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Hide scrollbar while keeping scroll functionality */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Always-visible thin scrollbar — used on the kanban so dispatchers see a
+ * clear "more columns →" cue when the board overflows on tablet widths. */
+.scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-canvas-border-strong) transparent;
+}
+.scrollbar-visible::-webkit-scrollbar {
+  height: 8px;
+}
+.scrollbar-visible::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-visible::-webkit-scrollbar-thumb {
+  background: var(--color-canvas-border-strong);
+  border-radius: 4px;
+}
+.scrollbar-visible::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-3);
+}
+
+/* Honor user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

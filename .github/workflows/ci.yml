@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint · Type-check · Test · Build · Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npx tsc -b --noEmit
+
+      - run: npm test -- --run
+
+      - run: npm run build
+
+      # Fail only on high/critical production vulnerabilities. Dev-only
+      # advisories are tracked by Dependabot and don't block PRs.
+      - run: npm audit --omit=dev --audit-level=high
+
+  edge-functions:
+    name: Edge Functions · Deno check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check every function
+        working-directory: supabase/functions
+        run: |
+          for fn in */; do
+            if [ -f "$fn/index.ts" ]; then
+              echo "::group::$fn"
+              deno check "$fn/index.ts"
+              echo "::endgroup::"
+            fi
+          done
+
+      - name: Lint shared helpers
+        run: deno lint supabase/functions
+
+      - name: Unit-test shared helpers and email templates
+        working-directory: supabase/functions
+        run: deno test

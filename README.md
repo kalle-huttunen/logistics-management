@@ -78,7 +78,7 @@ npm run dev
 
 ## How it was built
 
-Built with Claude Code as the coding agent, working to architecture rules, database security constraints, plans, and code reviews I wrote and approved.
+Built with AI coding agents, working to architecture rules, database security constraints, plans, and code reviews I wrote and approved.
 
 ## This repository
 
